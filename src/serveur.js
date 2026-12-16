@@ -18,18 +18,18 @@ const serveur = createServer(async (req, res) => {
     console.log("requête reçue :", req.method, req.url);
    
     let donnees;
-    let code = 200;
+    let code=200;
 
-    if (url.pathname === "/candidatures/a-relancer") {
-        donnees = aRelancer(liste);
+    if (url.pathname=== "/candidatures/a-relancer") {
+        donnees=aRelancer(liste);
     }
-     else if (req.method === "POST" && url.pathname === "/candidatures") {
+     else if (req.method==="POST" && url.pathname === "/candidatures") {
         try{
-    let texte = "";
-    console.log("POST reçu");
-    for await (const morceau of req) {
-    texte += morceau;}
-    const corps=JSON.parse(texte);
+          let texte="";
+          console.log("POST reçu");
+          for await (const morceau of req) {
+         texte += morceau;}
+         const corps=JSON.parse(texte);
 
     
     if (corps.dateEnvoi){
