@@ -44,7 +44,7 @@ export function changerStatut(liste, idSaisi, nouveauStatut) {
         throw new Error(`id inconnu :${idSaisi}`);
     }
 
-    let nvlListe = liste.map(c => c.id === idSaisi ? {...c, statut: nouveauStatut} : c);
+    let nvlListe=liste.map(c => c.id === idSaisi ? {...c, statut: nouveauStatut} : c);
     return nvlListe;}
 
 export function parStatut(liste, s) {
